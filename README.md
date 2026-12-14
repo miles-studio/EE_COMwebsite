@@ -1,2 +1,89 @@
-# EE_COMwebsite
+# EE Commons
+
 An independent platform for engineering education, research insights, and academic development.
+
+A white-first, editorial engineering website. Source and configuration stay separate from content. No third-party browser requests, tracking, runtime packages, database, account system or payments.
+
+## Run
+
+Requires Node.js 22 or later. No dependency installation is needed.
+
+```sh
+npm run dev
+```
+
+Open the address printed by the command (port 4173 by default). After editing source or content, stop the server and run the command again; this lightweight version does not provide hot reload.
+
+```sh
+npm run check
+npm test
+npm run build
+```
+
+The build writes `dist/`. `npm run preview` serves an existing build. The generated `dist/index.html` also opens directly in ordinary browsers; all internal links are relative and the local search needs no API.
+
+## What is implemented
+
+- 24 pages in preview mode: home, course and project catalogs, 12 detail pages, admissions, research, three Markdown reading previews, about, contact, 404 and a legacy project entry.
+- Responsive navigation, light/dark switch, local search with Ctrl/Cmd+K, course/project filtering, empty results and disabled unpublished downloads.
+- Original SVG engineering illustrations. These are conceptual, not experimental results or component-level schematics.
+- Escaped Markdown with article contents navigation; metadata validation; no raw HTML execution.
+- Page metadata, optional canonical URLs / sitemap, preview noindex, security headers and Cloudflare static-assets configuration.
+- Node tests and a GitHub Actions build/check workflow. No deployment or billing actions run in this workflow.
+
+## Content editing
+
+| File | Purpose |
+| --- | --- |
+| `site.config.mjs` | Brand, public contact, site URL, preview mode |
+| `content/catalog.mjs` | Courses, projects, research topics and verified paper metadata |
+| `content/notes/*.md` | Article text and editorial status |
+| `src/components.mjs` | Shared page components |
+| `scripts/build.mjs` | Page assembly and static output |
+| `public/assets/site.css` | Design tokens, responsive layouts, dark theme |
+| `public/assets/site.js` | Search, filters, theme and mobile navigation |
+
+The course/project directories are intentionally marked **整理中**. `repository: null` disables downloading; replace it with an approved HTTPS link when the materials are ready. Do not link an older personal account just to make an empty entry clickable.
+
+Add an article using this frontmatter:
+
+```md
+---
+title: 文章标题
+summary: 一句话说明
+section: research
+tag: 科研方法
+status: draft
+---
+## 一个小标题
+
+正文。
+
+- 一条记录。
+```
+
+`section` must be `projects`, `admissions`, or `research`; `status` must be `draft` or `published`. The small Markdown renderer supports paragraphs, H2/H3 headings, unordered lists, bold, inline code and fenced code. It does not support full CommonMark/MDX, raw HTML, inline images or Markdown link syntax. Paper and resource links are configured in the catalog. Review articles before changing their status to `published`.
+
+`site.preview: true` includes drafts and blocks indexing. With `preview: false`, draft pages and their search entries disappear. Set a real HTTPS `site.url` to generate a sitemap and canonical URLs. Confirm publication choices before disabling preview mode.
+
+## Hosting
+
+This repository remains private. Publishing a website is a separate action.
+
+For Cloudflare Workers static assets, connect the intended repository/branch, use `npm run build` as the build command and `npx wrangler deploy` as the deploy command. `wrangler.jsonc` points to `dist/`, preserves `.html` paths, and configures a real 404 page. Provider login, domain configuration and production deployment are not performed by this project.
+
+Official documentation: https://developers.cloudflare.com/workers/static-assets/
+
+Never upload the repository root as the public site; deploy only `dist/`. Keep preview deployments separate from production. Before indexing, review resource permissions, privacy, published/draft status, contact information and the deployment URL.
+
+## Privacy and scope
+
+The website uses the independent brand only. No original-account links, personal credentials, private contact details or school identity are embedded in the site output. No email address is configured by default.
+
+Source-content checks do **not** remove identity information already recorded in Git history. Configure the GitHub-provided `noreply` commit email before making further public commits, and review existing history before ever making this repository public. This project does not rewrite history or change repository visibility.
+
+Third-party materials retain their own rights. The code does not grant permission to redistribute courseware, papers or other people's documents. No file migration, payment processing, client-data collection or consultation booking has been implemented.
+
+## Verification
+
+See `docs/TESTING.md` for the exact checks and limitations. This is a zero-dependency Node static generator, not an Astro project. A tested, editable static site was preferred to an unverified framework setup in an environment without npm-registry access.
