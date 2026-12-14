@@ -18,3 +18,13 @@ jobs:
       - run: npm run check
       - run: npm test
       - run: npm run build
+      - name: Package source without Git history or credentials
+        run: git archive --format=zip --output=source-snapshot.zip HEAD
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: ee-commons-preview
+          path: |
+            dist/
+            source-snapshot.zip
+          retention-days: 7
+          if-no-files-found: error
