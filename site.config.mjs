@@ -1,10 +1,12 @@
 export default {
   name: 'EE Commons',
-  description: '课程资料、工程项目与科研笔记。一个持续生长的电气工程开放知识空间。',
-  // Keep previews out of search engines. Set false when content is ready to publish.
+  subtitle: '中南大学 · 电气工程本科',
+  title: '中南大学电气工程本科资源库',
+  description: '面向中南大学电气工程本科生，整理课程资料、实验参考、课程设计与仿真项目，逐步补充保研升学经验和科研阅读笔记。',
+  // noindex is not access control. Protect online previews at the hosting layer.
   preview: true,
-  url: '', // Set an HTTPS origin after deployment, e.g. https://your-domain.example
+  url: '', // Set the actual HTTPS origin after deployment.
   github: 'https://github.com/miles-studio',
-  contactEmail: '', // Optional public operations address, not a personal address.
+  contactEmail: '', // Dedicated operations address only.
   language: 'zh-CN',
 };

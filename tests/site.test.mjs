@@ -42,3 +42,18 @@ test('Markdown raw HTML is escaped and headings are linked',()=>{
 test('external URLs reject dangerous protocols',()=>{
  assert.throws(()=>safeUrl('javascript:alert(1)'));assert.throws(()=>safeUrl('http://example.com'));assert.equal(safeUrl('https://example.com'),'https://example.com/');
 });
+
+test('CSU undergraduate identity replaces generic slogans',async()=>{
+ const home=await fs.readFile(path.join(out,'index.html'),'utf8');
+ assert.match(home,/<h1>中南大学<br><span>电气工程本科<\/span><\/h1>/);
+ assert.match(home,/中南大学电气工程本科资源库/);
+ for(const name of pages){const html=await fs.readFile(path.join(out,name),'utf8');assert.ok(!html.includes('从课堂出发')&&!html.includes('把想法做出来'),name);}
+ assert.match(home,/学生自主整理，非学校官方网站/);
+});
+test('private preview and deployment target only the built site',async()=>{
+ const v=JSON.parse(await fs.readFile(path.join(root,'vercel.json'),'utf8'));
+ const c=JSON.parse(await fs.readFile(path.join(root,'.devcontainer/devcontainer.json'),'utf8'));
+ assert.equal(v.outputDirectory,'dist');assert.equal(v.public,false);
+ assert.deepEqual(c.forwardPorts,[4173]);
+ assert.equal(c.postStartCommand,'node scripts/start-preview.mjs');
+});

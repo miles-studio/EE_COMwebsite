@@ -1,12 +1,14 @@
-# Verification record — v0.4
+# Verification record — v0.5
 
-## Executed locally
+## Executed for this revision
 
-- `npm run build`: 24 pages generated in preview mode.
-- `npm run check`: JavaScript syntax checks passed.
-- `npm test`: 7 test groups passed: expected routes, local links/assets/anchors, metadata/landmarks/unique IDs, unpublished downloads/preview indexing, selected identity-pattern checks, escaped Markdown, HTTPS URL validation.
-- Headless Chromium rendered the actual generated HTML using the actual local CSS, JavaScript and SVG assets inlined into each document.
-- Browser checks passed: global search; Ctrl+K; Escape dismissal; course categories; keyword search; empty state; filter reset; dark/light switching; article contents; mobile menu; mobile search; no horizontal overflow across all 24 pages at 1440, 768, 390 and 320px; no uncaught JavaScript errors in those checks.
+- `npm run check`, `npm test` (9 groups), and `npm run build` passed; 24 HTML pages generated.
+- Confirmed CSU undergraduate heading, page title and non-official student-resource wording. Removed the old generic hero slogan.
+- Headless Chromium rendered the generated HTML/CSS/JS/SVG through in-document loading. Search, course filtering, empty state, reset, theme toggle and mobile navigation passed.
+- 96 responsive checks (24 pages × 1440/768/390/320px): no horizontal overflow and no uncaught JavaScript exceptions in these checks.
+- Separately tested the actual HTTP server using an HTTP client: all 24 page routes returned 200, missing route returned 404 and POST returned 405.
+- Browser navigation to local HTTP URLs remains blocked by the execution environment. These tests do **not** establish deployed browser end-to-end navigation, theme persistence or provider authentication. Those checks require a created Codespace or a hosting deployment.
+- No Codespace or Vercel deployment has been created by this revision. A launch link and configuration are provided; the owner must create/authorize the runtime.
 
 ## Important limits
 

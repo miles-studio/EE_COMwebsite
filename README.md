@@ -1,6 +1,6 @@
 # EE Commons
 
-An independent platform for engineering education, research insights, and academic development.
+中南大学电气工程本科课程资料、实验参考与课程设计资源库。学生自主整理，非学校官方网站。
 
 A white-first, editorial engineering website. Source and configuration stay separate from content. No third-party browser requests, tracking, runtime packages, database, account system or payments.
 
@@ -66,11 +66,19 @@ status: draft
 
 `site.preview: true` includes drafts and blocks indexing. With `preview: false`, draft pages and their search entries disappear. Set a real HTTPS `site.url` to generate a sitemap and canonical URLs. Confirm publication choices before disabling preview mode.
 
+## Private browser preview
+
+[Open the current branch in GitHub Codespaces](https://codespaces.new/miles-studio/EE_COMwebsite/tree/design/ee-commons-v04)
+
+Sign in as the repository owner, create the codespace, then open port **4173** in the Ports panel. The committed development-container configuration builds the site and starts the preview automatically. Keep port visibility **Private**. This is an authenticated development preview, not an always-on hosted website. Codespaces stops when inactive; compute and storage count toward the account quota. Do not enable paid overages just to test this site.
+
+See [docs/PREVIEW.md](docs/PREVIEW.md) for the exact steps, restart instructions and the separate Vercel hosting setup.
+
 ## Hosting
 
 This repository remains private. Publishing a website is a separate action.
 
-For Cloudflare Workers static assets, connect the intended repository/branch, use `npm run build` as the build command and `npx wrangler deploy` as the deploy command. `wrangler.jsonc` points to `dist/`, preserves `.html` paths, and configures a real 404 page. Provider login, domain configuration and production deployment are not performed by this project.
+For Cloudflare Workers static assets, connect the intended repository/branch, use `npm run build` as the build command and `npx wrangler deploy` as the deploy command. `wrangler.jsonc` points to `dist/`, preserves `.html` paths, and configures a real 404 page. Provider login, domain configuration and production deployment are not performed by this project. `vercel.json` also configures this project for Vercel, with the build output limited to `dist/`. Access control must be enabled on the hosting service; neither `noindex` nor `public: false` makes the website private.
 
 Official documentation: https://developers.cloudflare.com/workers/static-assets/
 
@@ -78,7 +86,7 @@ Never upload the repository root as the public site; deploy only `dist/`. Keep p
 
 ## Privacy and scope
 
-The website uses the independent brand only. No original-account links, personal credentials, private contact details or school identity are embedded in the site output. No email address is configured by default.
+The website uses the independent brand only. The university and degree-program context are intentionally displayed at the owner's request. No original-account links, personal credentials or private contact details are embedded in the site output. No email address is configured by default.
 
 Source-content checks do **not** remove identity information already recorded in Git history. Configure the GitHub-provided `noreply` commit email before making further public commits, and review existing history before ever making this repository public. This project does not rewrite history or change repository visibility.
 

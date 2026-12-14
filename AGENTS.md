@@ -11,3 +11,6 @@
 - Raw Markdown HTML must stay escaped. Validate HTTPS resource URLs and metadata before rendering.
 - Check both code output and Git author identity. Website privacy scans do not sanitize commit history.
 - Report tests actually run, distinguish browser rendering from deployed end-to-end verification, and state anything not verified.
+
+- The owner explicitly requested CSU / Central South University electrical-engineering undergraduate positioning. Keep that program context, without revealing an individual student identity or implying official university affiliation.
+- Prefer specific course/project headings to slogans. Keep online previews access-controlled; noindex is not authentication.
