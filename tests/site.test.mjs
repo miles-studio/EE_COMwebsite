@@ -20,7 +20,7 @@ test('local links, assets and fragment targets exist',async()=>{
   for(const [,value] of html.matchAll(/(?:href|src)="([^"]+)"/g)){
    if(/^(https:|mailto:|data:)/.test(value))continue;
    assert.ok(!/^(javascript:|http:|\/\/)/.test(value),value);
-   const [relative,hash]=value.split('#');const target=path.join(out,relative||name);
+   const [relativeWithQuery,hash]=value.split('#');const relative=relativeWithQuery.split('?')[0];const target=path.join(out,relative||name);
    await fs.access(target);if(hash){const targetHtml=await fs.readFile(target,'utf8');assert.ok(targetHtml.includes(`id="${hash}"`),`${name} → ${value}`);}checked++;
   }
  }

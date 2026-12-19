@@ -1,4 +1,5 @@
 import fs from 'node:fs/promises';
+import {createHash} from 'node:crypto';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import site from '../site.config.mjs';
@@ -41,7 +42,12 @@ add('404.html','页面未找到','这个页面暂时不存在。','',`<div class
 add('inverter.html','单相桥式逆变电路','项目入口已更新。','projects',`${heading('PROJECT / MOVED','这个项目有了新的页面。','继续查看单相桥式逆变电路的项目目录。')}<div class="page-body">${link(resourceRepositories.projects,'查看项目','btn btn-primary')}</div>`);
 await fs.rm(out,{recursive:true,force:true});await fs.mkdir(out,{recursive:true});
 await fs.cp(path.join(root,'public'),out,{recursive:true});
-for(const [name,html] of pages)await fs.writeFile(path.join(out,name),html);
+// Use one deterministic version for all internal navigation and static assets.
+const version=createHash('sha256').update(JSON.stringify([...pages])).digest('hex').slice(0,12);
+for(const [name,html] of pages){
+ const versioned=html.replace(/(href|src)="([a-z0-9-]+\.html|assets\/[a-z0-9._-]+)"/g,(_,attr,url)=>attr+'="'+url+'?v='+version+'"');
+ await fs.writeFile(path.join(out,name),versioned);
+}
 await fs.writeFile(path.join(out,'robots.txt'),site.preview?'User-agent: *\nDisallow: /\n':`User-agent: *\nAllow: /\n${site.url?`Sitemap: ${site.url}/sitemap.xml\n`:''}`);
 if(site.url){const urls=[...pages.keys()].filter(n=>!['404.html','inverter.html'].includes(n));await fs.writeFile(path.join(out,'sitemap.xml'),`<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${urls.map(n=>`<url><loc>${esc(new URL(n==='index.html'?'':n,site.url+'/').href)}</loc></url>`).join('')}</urlset>`);}
 await fs.writeFile(path.join(out,'_headers'),`/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n  X-Frame-Options: SAMEORIGIN\n  Permissions-Policy: camera=(), microphone=(), geolocation=()\n  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'self'; form-action 'none'\n`);
