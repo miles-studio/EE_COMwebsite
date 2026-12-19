@@ -35,7 +35,7 @@ export function filters(categories,placeholder) {
 }
 export const noResults = `<div class="empty" data-filter-empty hidden>${icon('search')}<h2>没有找到匹配内容</h2><p>换一个关键词，或清除分类后再试。</p><button class="btn" type="button" data-filter-reset>清除筛选</button></div>`;
 export function layout({site,title,description,active='',body,filename,searchItems,article=false}) {
- const nav=[['courses','index.html','资源目录'],['admissions','admissions.html','升学指南'],['research','research.html','科研笔记']];
+ const nav=[['courses','courses.html','课程资源'],['projects','projects.html','课程设计'],['admissions','admissions.html','升学指南'],['research','research.html','科研笔记']];
  const pageTitle = title ? `${title} · ${site.name}` : `${site.title} · ${site.name}`;
  const canonical = site.url ? new URL(filename==='index.html'?'':filename,site.url+'/').href : '';
  const searchJson = JSON.stringify(searchItems).replace(/</g,'\\u003c');

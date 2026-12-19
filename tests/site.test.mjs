@@ -58,4 +58,4 @@ test('private preview and deployment target only the built site',async()=>{
  assert.equal(c.postStartCommand,'node scripts/start-preview.mjs');
 });
 
-test('all resource rows link directly to original directories',async()=>{for(const [name,items] of [['index.html',[...courses,...projects]],['courses.html',courses],['projects.html',projects]]){const html=await fs.readFile(path.join(out,name),'utf8');for(const item of items)assert.ok(html.includes('href="'+item.repository+'"'),item.title);assert.ok(!html.includes('学习目录'));}});
+test('all resource rows link directly to original directories',async()=>{for(const [name,items] of [['courses.html',courses],['projects.html',projects]]){const html=await fs.readFile(path.join(out,name),'utf8');for(const item of items)assert.ok(html.includes('href="'+item.repository+'"'),item.title);assert.ok(!html.includes('学习目录'));}});
