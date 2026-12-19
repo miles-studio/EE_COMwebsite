@@ -45,7 +45,7 @@ test('external URLs reject dangerous protocols',()=>{
 
 test('CSU undergraduate identity replaces generic slogans',async()=>{
  const home=await fs.readFile(path.join(out,'index.html'),'utf8');
- assert.match(home,/<h1>EE <span>Commons<\/span><\/h1>/);
+ assert.match(home,/<h1>EE<span>Compass<\/span><\/h1>/);
  assert.match(home,/电气工程学习资源库/);
  for(const name of pages){const html=await fs.readFile(path.join(out,name),'utf8');assert.ok(!html.includes('从课堂出发')&&!html.includes('把想法做出来'),name);}
  assert.match(home,/学生自主整理/);
