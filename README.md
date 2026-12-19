@@ -95,3 +95,9 @@ Third-party materials retain their own rights. The code does not grant permissio
 ## Verification
 
 See `docs/TESTING.md` for the exact checks and limitations. This is a zero-dependency Node static generator, not an Astro project. A tested, editable static site was preferred to an unverified framework setup in an environment without npm-registry access.
+
+## 学习资料许可 / Content license
+
+本站原创学习资料采用 CC BY-NC-SA 4.0 国际许可协议，允许非商业性下载、学习及分享；分享须保留署名，衍生作品须采用相同或兼容协议。未经授权不得商用。第三方资料遵循原权利人授权；网站代码及专属咨询材料不在此许可范围内。
+
+[CC BY-NC-SA 4.0 许可说明](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh-hans) · [完整法律文本](https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode)
