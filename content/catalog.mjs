@@ -1,21 +1,160 @@
-// These are editorial directory entries, not claims that files have been published.
-// Set repository to an approved HTTPS URL only after checking ownership and privacy.
 export const resourceRepositories = { courses: 'https://github.com/xiaoyzhong/csu-electrical-engineering', projects: 'https://github.com/xiaoyzhong/csu-power-electronic-class-design' };
 export const courses = [
- {slug:'circuits',title:'电路',en:'Circuit Theory',category:'基础课程',icon:'wave',summary:'从电路模型到动态响应，建立分析电气系统的第一套方法。',tags:['电路分析','复习资料','课件'],outline:['电路模型与基本定律','等效变换与网络分析','动态电路与正弦稳态','二端口网络'],repository:'https://github.com/xiaoyzhong/csu-electrical-engineering/tree/main/01%20%E5%9F%BA%E7%A1%80%E8%AF%BE%E7%A8%8B/%E7%94%B5%E8%B7%AF'},
- {slug:'physics',title:'大学物理',en:'University Physics',category:'基础课程',icon:'orbit',summary:'梳理电磁学与物理基础，把公式放回具体的问题中理解。',tags:['电磁学','习题','课件'],outline:['静电场','稳恒磁场','电磁感应','量子物理基础'],repository:'https://github.com/xiaoyzhong/csu-electrical-engineering/tree/main/01%20%E5%9F%BA%E7%A1%80%E8%AF%BE%E7%A8%8B/%E5%A4%A7%E5%AD%A6%E7%89%A9%E7%90%86'},
- {slug:'microprocessors',title:'微机原理',en:'Microprocessor Systems',category:'专业课程',icon:'chip',summary:'从指令与程序到接口，让计算机如何控制外部设备变得清楚。',tags:['汇编','接口技术','实验'],outline:['处理器与指令系统','汇编程序','存储与接口','实验记录'],repository:'https://github.com/xiaoyzhong/csu-electrical-engineering/tree/main/02%20%E4%B8%93%E4%B8%9A%E8%AF%BE%E7%A8%8B/%E5%BE%AE%E6%9C%BA%E5%8E%9F%E7%90%86'},
- {slug:'machines',title:'电机学',en:'Electrical Machines',category:'专业课程',icon:'orbit',summary:'理解电与磁如何转化为运动，梳理电机的模型与运行特性。',tags:['电机','复习','试题'],outline:['电磁能量转换','变压器','异步电机','同步与直流电机'],repository:null},
- {slug:'power-electronics',title:'电力电子技术',en:'Power Electronics',category:'专业课程',icon:'bolt',summary:'沿着器件、拓扑与控制，认识电能变换的基本问题。',tags:['变换器','MATLAB','仿真'],outline:['功率器件','整流与逆变','直流变换','控制与波形分析'],repository:'https://github.com/xiaoyzhong/csu-electrical-engineering/tree/main/02%20%E4%B8%93%E4%B8%9A%E8%AF%BE%E7%A8%8B/%E7%94%B5%E5%8A%9B%E7%94%B5%E5%AD%90%E6%8A%80%E6%9C%AF'},
- {slug:'embedded',title:'嵌入式控制及应用',en:'Embedded Systems',category:'专业课程',icon:'code',summary:'从外设配置到控制逻辑，把硬件与软件连接成一个系统。',tags:['STM32','Cortex-M3','开发板'],outline:['GPIO 与中断','定时器与通信','ADC 与 DMA','应用调试'],repository:'https://github.com/xiaoyzhong/csu-electrical-engineering/tree/main/02%20%E4%B8%93%E4%B8%9A%E8%AF%BE%E7%A8%8B/%E5%B5%8C%E5%85%A5%E5%BC%8F%E6%8E%A7%E5%88%B6%E5%8F%8A%E5%BA%94%E7%94%A8'},
- {slug:'control',title:'现代控制理论',en:'Modern Control',category:'实验实践',icon:'wave',summary:'以状态空间模型为起点，用计算与实验理解系统行为。',tags:['MATLAB','状态空间','实验脚本'],outline:['状态空间描述','系统响应','能控性与能观性','反馈设计'],repository:'https://github.com/xiaoyzhong/csu-electrical-engineering/tree/main/03%20%E5%AE%9E%E9%AA%8C%E6%8A%A5%E5%91%8A/%E7%8E%B0%E4%BB%A3%E6%8E%A7%E5%88%B6%E7%90%86%E8%AE%BA'},
- {slug:'sensors',title:'传感器与检测技术',en:'Sensors & Measurement',category:'实验实践',icon:'scan',summary:'从物理量到电信号，关注测量方法、误差与实验记录。',tags:['检测','传感器','实验'],outline:['测量误差','应变与位移','温度测量','光电检测'],repository:'https://github.com/xiaoyzhong/csu-electrical-engineering/tree/main/02%20%E4%B8%93%E4%B8%9A%E8%AF%BE%E7%A8%8B/%E4%BC%A0%E6%84%9F%E5%99%A8'}
+  {
+    "slug": "resource-0-0",
+    "title": "大学物理",
+    "category": "基础课程",
+    "repository": "https://github.com/xiaoyzhong/csu-electrical-engineering/tree/main/01%20%E5%9F%BA%E7%A1%80%E8%AF%BE%E7%A8%8B/%E5%A4%A7%E5%AD%A6%E7%89%A9%E7%90%86",
+    "summary": "基础课程",
+    "en": "",
+    "tags": []
+  },
+  {
+    "slug": "resource-0-1",
+    "title": "概率论与数理统计",
+    "category": "基础课程",
+    "repository": "https://github.com/xiaoyzhong/csu-electrical-engineering/tree/main/01%20%E5%9F%BA%E7%A1%80%E8%AF%BE%E7%A8%8B/%E6%A6%82%E7%8E%87%E8%AE%BA%E4%B8%8E%E6%95%B0%E7%90%86%E7%BB%9F%E8%AE%A1",
+    "summary": "基础课程",
+    "en": "",
+    "tags": []
+  },
+  {
+    "slug": "resource-0-2",
+    "title": "电路",
+    "category": "基础课程",
+    "repository": "https://github.com/xiaoyzhong/csu-electrical-engineering/tree/main/01%20%E5%9F%BA%E7%A1%80%E8%AF%BE%E7%A8%8B/%E7%94%B5%E8%B7%AF",
+    "summary": "基础课程",
+    "en": "",
+    "tags": []
+  },
+  {
+    "slug": "resource-1-0",
+    "title": "传感器",
+    "category": "专业课程",
+    "repository": "https://github.com/xiaoyzhong/csu-electrical-engineering/tree/main/02%20%E4%B8%93%E4%B8%9A%E8%AF%BE%E7%A8%8B/%E4%BC%A0%E6%84%9F%E5%99%A8",
+    "summary": "专业课程",
+    "en": "",
+    "tags": []
+  },
+  {
+    "slug": "resource-1-1",
+    "title": "嵌入式控制及应用",
+    "category": "专业课程",
+    "repository": "https://github.com/xiaoyzhong/csu-electrical-engineering/tree/main/02%20%E4%B8%93%E4%B8%9A%E8%AF%BE%E7%A8%8B/%E5%B5%8C%E5%85%A5%E5%BC%8F%E6%8E%A7%E5%88%B6%E5%8F%8A%E5%BA%94%E7%94%A8",
+    "summary": "专业课程",
+    "en": "",
+    "tags": []
+  },
+  {
+    "slug": "resource-1-2",
+    "title": "微机原理",
+    "category": "专业课程",
+    "repository": "https://github.com/xiaoyzhong/csu-electrical-engineering/tree/main/02%20%E4%B8%93%E4%B8%9A%E8%AF%BE%E7%A8%8B/%E5%BE%AE%E6%9C%BA%E5%8E%9F%E7%90%86",
+    "summary": "专业课程",
+    "en": "",
+    "tags": []
+  },
+  {
+    "slug": "resource-1-3",
+    "title": "电力电子技术",
+    "category": "专业课程",
+    "repository": "https://github.com/xiaoyzhong/csu-electrical-engineering/tree/main/02%20%E4%B8%93%E4%B8%9A%E8%AF%BE%E7%A8%8B/%E7%94%B5%E5%8A%9B%E7%94%B5%E5%AD%90%E6%8A%80%E6%9C%AF",
+    "summary": "专业课程",
+    "en": "",
+    "tags": []
+  },
+  {
+    "slug": "resource-1-4",
+    "title": "电子技术",
+    "category": "专业课程",
+    "repository": "https://github.com/xiaoyzhong/csu-electrical-engineering/tree/main/02%20%E4%B8%93%E4%B8%9A%E8%AF%BE%E7%A8%8B/%E7%94%B5%E5%AD%90%E6%8A%80%E6%9C%AF",
+    "summary": "专业课程",
+    "en": "",
+    "tags": []
+  },
+  {
+    "slug": "resource-1-5",
+    "title": "高速铁路与高速列车",
+    "category": "专业课程",
+    "repository": "https://github.com/xiaoyzhong/csu-electrical-engineering/tree/main/02%20%E4%B8%93%E4%B8%9A%E8%AF%BE%E7%A8%8B/%E9%AB%98%E9%80%9F%E9%93%81%E8%B7%AF%E4%B8%8E%E9%AB%98%E9%80%9F%E5%88%97%E8%BD%A6",
+    "summary": "专业课程",
+    "en": "",
+    "tags": []
+  },
+  {
+    "slug": "resource-2-0",
+    "title": "传感器",
+    "category": "实验报告",
+    "repository": "https://github.com/xiaoyzhong/csu-electrical-engineering/tree/main/03%20%E5%AE%9E%E9%AA%8C%E6%8A%A5%E5%91%8A/%E4%BC%A0%E6%84%9F%E5%99%A8",
+    "summary": "实验报告",
+    "en": "",
+    "tags": []
+  },
+  {
+    "slug": "resource-2-1",
+    "title": "现代控制理论",
+    "category": "实验报告",
+    "repository": "https://github.com/xiaoyzhong/csu-electrical-engineering/tree/main/03%20%E5%AE%9E%E9%AA%8C%E6%8A%A5%E5%91%8A/%E7%8E%B0%E4%BB%A3%E6%8E%A7%E5%88%B6%E7%90%86%E8%AE%BA",
+    "summary": "实验报告",
+    "en": "",
+    "tags": []
+  },
+  {
+    "slug": "resource-2-2",
+    "title": "电子技术",
+    "category": "实验报告",
+    "repository": "https://github.com/xiaoyzhong/csu-electrical-engineering/tree/main/03%20%E5%AE%9E%E9%AA%8C%E6%8A%A5%E5%91%8A/%E7%94%B5%E5%AD%90%E6%8A%80%E6%9C%AF",
+    "summary": "实验报告",
+    "en": "",
+    "tags": []
+  },
+  {
+    "slug": "resource-2-3",
+    "title": "电磁场理论",
+    "category": "实验报告",
+    "repository": "https://github.com/xiaoyzhong/csu-electrical-engineering/tree/main/03%20%E5%AE%9E%E9%AA%8C%E6%8A%A5%E5%91%8A/%E7%94%B5%E7%A3%81%E5%9C%BA%E7%90%86%E8%AE%BA",
+    "summary": "实验报告",
+    "en": "",
+    "tags": []
+  }
 ];
 export const projects = [
- {slug:'inverter',title:'单相桥式逆变电路',en:'Single-phase bridge inverter',category:'电力电子',icon:'wave',summary:'从主电路到控制策略，整理一个逆变器项目的建模、仿真与分析过程。',tags:['MOSFET','Simulink','SPWM'],outline:['主电路与器件选择','驱动和保护电路','方波、SPWM 与 PR 控制','波形与谐波分析'],repository:'https://github.com/xiaoyzhong/csu-power-electronic-class-design',featured:true},
- {slug:'digital-clock',title:'数字时钟与逻辑设计',en:'Digital logic design',category:'数字电路',icon:'chip',summary:'围绕计时、显示与控制，整理数字逻辑课程设计的实现思路。',tags:['Multisim','Quartus','数字逻辑'],outline:['功能划分','计时与显示逻辑','仿真与验证','设计说明'],repository:'https://github.com/xiaoyzhong/csu-electrical-engineering/tree/main/04%20%E8%AF%BE%E7%A8%8B%E8%AE%BE%E8%AE%A1%E4%B8%8E%E5%B7%A5%E7%A8%8B%E5%88%B6%E5%9B%BE/%E6%95%B0%E5%AD%97%E7%94%B5%E5%AD%90%E6%8A%80%E6%9C%AF%E8%AF%BE%E7%A8%8B%E8%AE%BE%E8%AE%A1'},
- {slug:'substation',title:'变电所设计与计算',en:'Substation design',category:'电力系统',icon:'bolt',summary:'将负荷、短路计算与设备选择连接起来，形成完整的工程设计记录。',tags:['负荷计算','继电保护','CAD'],outline:['设计边界与负荷','短路计算','设备与保护','图纸与文档'],repository:null},
- {slug:'embedded-control',title:'嵌入式控制项目',en:'Embedded control',category:'嵌入式',icon:'code',summary:'为后续开发保留的项目空间，逐步补充控制程序、硬件说明与调试记录。',tags:['STM32','控制','开发中'],outline:['项目需求','硬件接口','控制程序','测试记录'],repository:null}
+  {
+    "slug": "power-design",
+    "title": "电力电子课程设计与仿真",
+    "category": "电力电子",
+    "repository": "https://github.com/xiaoyzhong/csu-power-electronic-class-design",
+    "summary": "电力电子课程设计",
+    "en": "",
+    "tags": []
+  },
+  {
+    "slug": "resource-3-0",
+    "title": "数字电子技术课程设计",
+    "category": "课程设计与工程制图",
+    "repository": "https://github.com/xiaoyzhong/csu-electrical-engineering/tree/main/04%20%E8%AF%BE%E7%A8%8B%E8%AE%BE%E8%AE%A1%E4%B8%8E%E5%B7%A5%E7%A8%8B%E5%88%B6%E5%9B%BE/%E6%95%B0%E5%AD%97%E7%94%B5%E5%AD%90%E6%8A%80%E6%9C%AF%E8%AF%BE%E7%A8%8B%E8%AE%BE%E8%AE%A1",
+    "summary": "课程设计与工程制图",
+    "en": "",
+    "tags": []
+  },
+  {
+    "slug": "resource-3-1",
+    "title": "电气工程制图",
+    "category": "课程设计与工程制图",
+    "repository": "https://github.com/xiaoyzhong/csu-electrical-engineering/tree/main/04%20%E8%AF%BE%E7%A8%8B%E8%AE%BE%E8%AE%A1%E4%B8%8E%E5%B7%A5%E7%A8%8B%E5%88%B6%E5%9B%BE/%E7%94%B5%E6%B0%94%E5%B7%A5%E7%A8%8B%E5%88%B6%E5%9B%BE",
+    "summary": "课程设计与工程制图",
+    "en": "",
+    "tags": []
+  },
+  {
+    "slug": "resource-3-2",
+    "title": "电气工程基础",
+    "category": "课程设计与工程制图",
+    "repository": "https://github.com/xiaoyzhong/csu-electrical-engineering/tree/main/04%20%E8%AF%BE%E7%A8%8B%E8%AE%BE%E8%AE%A1%E4%B8%8E%E5%B7%A5%E7%A8%8B%E5%88%B6%E5%9B%BE/%E7%94%B5%E6%B0%94%E5%B7%A5%E7%A8%8B%E5%9F%BA%E7%A1%80",
+    "summary": "课程设计与工程制图",
+    "en": "",
+    "tags": []
+  }
 ];
 export const researchTopics = ['AI 与能源','电力系统','储能与调度','电力电子','科研方法'];
 // Add verified metadata and legal full-text / DOI links; never invent publications.

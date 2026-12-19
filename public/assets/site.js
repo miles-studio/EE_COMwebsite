@@ -74,7 +74,7 @@
       message.textContent = '没有找到相关内容，试试“电路”“仿真”或“申请”。'; results.append(message);
     }
     for (const entry of matches) {
-      if (!/^[a-z0-9-]+\.html$/.test(entry.href)) continue;
+      if (!/^[a-z0-9-]+\.html$/.test(entry.href) && !/^https:\/\/github\.com\/xiaoyzhong\/(?:csu-electrical-engineering|csu-power-electronic-class-design)(?:\/|$)/.test(entry.href)) continue;
       const a = document.createElement('a'); a.className = 'search-result'; a.href = entry.href;
       const title = document.createElement('strong'); title.textContent = entry.title;
       const category = document.createElement('span'); category.textContent = entry.category;
