@@ -62,4 +62,4 @@ test('all resource rows link directly to original directories',async()=>{for(con
 
 test('placeholder sections and external resource tabs',async()=>{for(const name of ['research.html']){const html=await fs.readFile(path.join(out,name),'utf8');assert.match(html,/待开发/);}for(const name of ['index.html','courses.html','projects.html']){const html=await fs.readFile(path.join(out,name),'utf8');for(const [tag] of html.matchAll(/<a\b[^>]*href="https:\/\/github\.com\/[^"]+"[^>]*>/g)){assert.match(tag,/target="_blank"/);assert.match(tag,/rel="noopener noreferrer"/);}}});
 
-test('admissions consultation is available',async()=>{const html=await fs.readFile(path.join(out,'admissions.html'),'utf8');for(const label of ['免费','文字咨询','45 分钟','香港博士申请','联系咨询'])assert.ok(html.includes(label),label);});
+test('admissions consultation is available',async()=>{const html=await fs.readFile(path.join(out,'admissions.html'),'utf8');for(const label of ['免费','初步规划与定位','45 分钟','香港博士申请','联系咨询','zxxyuuua'])assert.ok(html.includes(label),label);});
