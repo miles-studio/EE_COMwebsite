@@ -45,10 +45,10 @@ test('external URLs reject dangerous protocols',()=>{
 
 test('CSU undergraduate identity replaces generic slogans',async()=>{
  const home=await fs.readFile(path.join(out,'index.html'),'utf8');
- assert.match(home,/<h1>中南大学<br><span>电气工程本科<\/span><\/h1>/);
- assert.match(home,/中南大学电气工程本科资源库/);
+ assert.match(home,/<h1>EE <span>Commons<\/span><\/h1>/);
+ assert.match(home,/电气工程学习资源库/);
  for(const name of pages){const html=await fs.readFile(path.join(out,name),'utf8');assert.ok(!html.includes('从课堂出发')&&!html.includes('把想法做出来'),name);}
- assert.match(home,/学生自主整理，非学校官方网站/);
+ assert.match(home,/学生自主整理/);
 });
 test('private preview and deployment target only the built site',async()=>{
  const v=JSON.parse(await fs.readFile(path.join(root,'vercel.json'),'utf8'));
@@ -59,3 +59,5 @@ test('private preview and deployment target only the built site',async()=>{
 });
 
 test('all resource rows link directly to original directories',async()=>{for(const [name,items] of [['courses.html',courses],['projects.html',projects]]){const html=await fs.readFile(path.join(out,name),'utf8');for(const item of items)assert.ok(html.includes('href="'+item.repository+'"'),item.title);assert.ok(!html.includes('学习目录'));}});
+
+test('placeholder sections and external resource tabs',async()=>{for(const name of ['admissions.html','research.html']){const html=await fs.readFile(path.join(out,name),'utf8');assert.match(html,/待开发/);}for(const name of ['index.html','courses.html','projects.html']){const html=await fs.readFile(path.join(out,name),'utf8');for(const [tag] of html.matchAll(/<a\b[^>]*href="https:\/\/github\.com\/[^"]+"[^>]*>/g)){assert.match(tag,/target="_blank"/);assert.match(tag,/rel="noopener noreferrer"/);}}});

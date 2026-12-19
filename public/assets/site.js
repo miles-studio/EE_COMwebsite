@@ -74,8 +74,8 @@
       message.textContent = '没有找到相关内容，试试“电路”“仿真”或“申请”。'; results.append(message);
     }
     for (const entry of matches) {
-      if (!/^[a-z0-9-]+\.html$/.test(entry.href) && !/^https:\/\/github\.com\/xiaoyzhong\/(?:csu-electrical-engineering|csu-power-electronic-class-design)(?:\/|$)/.test(entry.href)) continue;
-      const a = document.createElement('a'); a.className = 'search-result'; a.href = entry.href;
+      if (!/^[a-z0-9-]+\.html$/.test(entry.href) && !/^https:\/\/github\.com\/xiaoyzhong\/(?:csu-electrical-engineering|csu-power-electronic-class-design|Relay-Protection-Course-Design-at-Central-South-University)(?:\/|$)/.test(entry.href)) continue;
+      const a = document.createElement('a'); a.className = 'search-result'; a.href = entry.href; if (entry.href.startsWith('https://')) { a.target = '_blank'; a.rel = 'noopener noreferrer'; }
       const title = document.createElement('strong'); title.textContent = entry.title;
       const category = document.createElement('span'); category.textContent = entry.category;
       const description = document.createElement('p'); description.textContent = entry.summary;
