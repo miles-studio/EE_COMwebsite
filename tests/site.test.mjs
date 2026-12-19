@@ -31,7 +31,7 @@ test('pages have accessible landmarks, unique IDs and metadata',async()=>{
 });
 test('preview is noindex; unavailable resources are not fake links',async()=>{
  const home=await fs.readFile(path.join(out,'index.html'),'utf8');assert.match(home,/noindex, nofollow/);
- const course=await fs.readFile(path.join(out,'course-circuits.html'),'utf8');assert.match(course,/disabled>资料尚未发布/);assert.ok(!course.includes('href="#"'));
+ const course=await fs.readFile(path.join(out,'course-machines.html'),'utf8');assert.match(course,/disabled>资料尚未发布/);assert.ok(!course.includes('href="#"'));
 });
 test('site output has no personal email or phone-like identifier',async()=>{
  for(const name of pages){const html=await fs.readFile(path.join(out,name),'utf8');assert.ok(!/[\w.+-]+@(?:qq|163|gmail|outlook)\.com/i.test(html),name);assert.ok(!/(?<![0-9])1[3-9][0-9]{9}(?![0-9])/.test(html),name);}
@@ -56,4 +56,10 @@ test('private preview and deployment target only the built site',async()=>{
  assert.equal(v.outputDirectory,'dist');assert.equal(v.public,false);
  assert.deepEqual(c.forwardPorts,[4173]);
  assert.equal(c.postStartCommand,'node scripts/start-preview.mjs');
+});
+
+test('linked resources appear on homepage and detail pages',async()=>{
+ const home=await fs.readFile(path.join(out,'index.html'),'utf8');
+ assert.ok(home.includes('https://github.com/xiaoyzhong/csu-electrical-engineering'));assert.ok(home.includes('https://github.com/xiaoyzhong/csu-power-electronic-class-design'));
+ for(const [prefix,items] of [['course',courses],['project',projects]])for(const item of items.filter(x=>x.repository)){const html=await fs.readFile(path.join(out,`${prefix}-${item.slug}.html`),'utf8');assert.ok(html.includes(item.repository),item.slug);}
 });

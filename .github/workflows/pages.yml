@@ -2,6 +2,8 @@
 name: Deploy EE Commons project site
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
 
 permissions:
   contents: read
