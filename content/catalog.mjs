@@ -120,6 +120,15 @@ export const courses = [
 ];
 export const projects = [
   {
+    "slug": "relay-protection",
+    "title": "继电保护课程设计",
+    "category": "继电保护",
+    "repository": "https://github.com/xiaoyzhong/Relay-Protection-Course-Design-at-Central-South-University",
+    "summary": "继电保护课程设计资料",
+    "en": "",
+    "tags": []
+  },
+  {
     "slug": "power-design",
     "title": "电力电子课程设计与仿真",
     "category": "电力电子",
